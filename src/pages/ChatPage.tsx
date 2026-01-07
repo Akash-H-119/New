@@ -435,7 +435,7 @@ const ChatPage = () => {
         {/* Sidebar Header */}
         <div className="p-4 border-b border-border">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-xl font-bold">Messages</h2>
+            <h2 className="text-xl font-bold">Chats...</h2>
             <div className="flex gap-2 items-center">
               <Button
                 variant="ghost"
@@ -461,7 +461,7 @@ const ChatPage = () => {
           <div className="relative mb-2">
             <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="Search contacts..."
+              placeholder="Search contacts........"
               className="pl-10 bg-input border-border"
             />
           </div>

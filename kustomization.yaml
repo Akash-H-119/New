@@ -1,0 +1,9 @@
+resources:
+  - mongo-deployment.yaml
+  - mongo-service.yaml
+
+  - server/backend-deployment.yaml
+  - server/backend-service.yaml
+
+  - frontend-deployment.yaml
+  - frontend-service.yaml

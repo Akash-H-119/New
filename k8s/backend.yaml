@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sw-backend
+  namespace: secure-whisper
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sw-backend
+  template:
+    metadata:
+      labels:
+        app: sw-backend
+    spec:
+      containers:
+        - name: backend
+          image: backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 4000
+          env:
+            - name: DATABASE_URL
+              value: mongodb://mongodb:27017/securewhisper
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sw-backend-service
+  namespace: secure-whisper
+spec:
+  selector:
+    app: sw-backend
+  type: NodePort
+  ports:
+    - port: 4000
+      targetPort: 4000
+      nodePort: 30081
